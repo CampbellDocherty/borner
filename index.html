@@ -127,7 +127,7 @@ footer{padding:30px 15px 95px;text-align:center;color:#777;font-size:12px}
   .nav .mini-order{display:none}
   .hero-grid,.offerbox,.order-grid,.nutrient-grid{grid-template-columns:1fr}
   .hero{padding-top:0}
-  .hero-grid{padding-top:18px}
+  .hero-grid{padding-top:14px}
   h1{font-size:8.8vw;white-space:nowrap}
   .sub{font-size:18px}
   .ticks{font-size:16px}
@@ -139,6 +139,18 @@ footer{padding:30px 15px 95px;text-align:center;color:#777;font-size:12px}
   .burst{width:118px;height:118px;font-size:17px;right:-3px}
   .sticky{display:block;position:fixed;z-index:50;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);padding:9px 12px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #ddd}
   .sticky .cta{width:100%;min-height:54px;font-size:18px}
+  .sticky{transform:translateY(110%);transition:transform .25s}
+  .sticky.show{transform:none}
+  .top{font-size:11px;padding:7px 10px;letter-spacing:.06em}
+  .nav .wrap{min-height:52px;gap:10px}
+  .brand{font-size:19px;white-space:nowrap}
+  .as-seen{font-size:10px;padding:5px 9px;white-space:nowrap}
+  .ticks li{display:flex;align-items:flex-start;gap:9px}
+  .ticks li:before{flex:none;margin:0;width:22px;height:22px;font-size:13px}
+  .price-row{align-items:center;gap:14px;flex-wrap:nowrap;width:100%}
+  .price{font-size:52px}
+  .price small{font-size:16px}
+  .price-row .cta{flex:1;padding:0 10px;font-size:19px}
 }
 
 .free-badge{
@@ -349,6 +361,7 @@ function goToCheckout(){
   if(CHECKOUT_URL){ window.location.href=CHECKOUT_URL; }
   else alert("Add your Stripe Payment Link URL to CHECKOUT_URL in index.html.");
 }
+new IntersectionObserver(([e])=>document.querySelector('.sticky').classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector('.price-row .cta'));
 </script>
 </body>
 </html>
